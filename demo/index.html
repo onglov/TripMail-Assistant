@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TripMail · AI 出行与邮件助手</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav>
+  <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1555db"/><path d="M6 16 29 7 21 30l-5-10z" fill="white"/><path d="M16 20 28 8" stroke="#1555db" stroke-width="2"/></svg>
+  <strong>TripMail</strong><span>AI 出行与邮件助手</span>
+  <button id="reset">重新体验</button>
+</nav></header>
+<main>
+<div class="intro"><h1>出行提醒</h1><span>交互演示 · 预设数据，不调用模型或发送邮件</span></div>
+<div class="layout">
+<section class="form">
+  <h2>选择行程</h2>
+  <div class="choices" role="group" aria-label="预设行程">
+    <button data-id="0">乐山游览</button><button data-id="1">成都出差</button><button data-id="2">重庆会面</button>
+  </div>
+  <div class="stops"><div id="from"></div><div id="to"></div></div>
+  <label for="who">收件人</label>
+  <select id="who"><option>小林 · lin@example.com</option><option>小陈 · chen@example.com</option></select>
+  <label for="time">出发时间</label>
+  <select id="time"><option>明天 09:00</option><option>明天 14:30</option><option>后天 10:00</option></select>
+  <p id="request"></p>
+  <button id="generate" class="primary">生成出行邮件 →</button>
+</section>
+<section class="detail">
+  <div class="top"><h2>行程预览</h2><span id="status" role="status"></span></div>
+  <div class="map">
+  <svg viewBox="0 0 640 172" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+    <defs><pattern id="grid" width="86" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="86" height="64" fill="#eaf0f5"/><path d="M0 0H86V64H0ZM0 29H86M53 0V29M26 29V64" fill="none" stroke="#fff" stroke-width="4"/></pattern></defs>
+    <rect width="640" height="172" fill="url(#grid)"/>
+    <path d="M0 100L113 64 145 172H0ZM476 0H640V70L565 94Z" fill="#cce6d6"/>
+    <path d="M275 -15Q272 48 363 81T432 198" stroke="#a9d9f4" stroke-width="38" fill="none"/>
+    <path d="M-5 115L655 28M75 -5L207 178M469 -8L552 180M116 187L298 -8" stroke="white" stroke-width="9" fill="none"/>
+    <path id="route" fill="none" stroke="#165ada" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="193" cy="122" r="9" fill="white" stroke="#1555db" stroke-width="5"/>
+    <path d="M450 50q-14-16-14-23a14 14 0 0 1 28 0q0 7-14 23" fill="#153661"/><circle cx="450" cy="27" r="5" fill="white"/>
+  </svg><small>路线示意图 · 非导航</small>
+  </div>
+  <div class="metrics"><div>驾车距离<b id="km"></b></div><div>预计用时<b id="duration"></b></div><div>目的地天气<b id="weather"></b></div></div>
+  <article aria-live="polite">
+   <h3 id="subject"></h3><div id="address"></div><p id="message"></p>
+  </article>
+  <div id="actions" hidden><button id="cancel">取消草稿</button><button class="primary" id="confirm">模拟确认发送</button></div>
+</section>
+</div>
+<details><summary>这套系统如何生成提醒？</summary><p>本地完整版通过 Spring AI 连接 Ollama，按问题选择对话或工具调用。出行工具会查询联系人、解析起终点、规划路线、查询天气，再生成有效期为 30 分钟的邮件草稿。只有本地配置并启用发信后，确认操作才可发送出行提醒。本页使用浏览器中的预设样例，刷新即重置。</p></details>
+</main></body></html>
