@@ -6,11 +6,11 @@
 
 TripMail 把地址、路线、天气和联系人信息整理为一封可核对的出行邮件。你可以检查收件人和正文，决定确认或取消。真实发送默认关闭。
 
-[体验演示](#静态演示)　·　[运行 Java 服务](docs/运行与发布.md)　·　[查看草稿测试](src/test/java/com/cl/service/EmailWorkflowTest.java)
+[在线体验 TripMail](https://onglov.github.io/TripMail-Assistant/)　·　[运行 Java 服务](docs/运行与发布.md)　·　[查看草稿测试](src/test/java/com/cl/service/EmailWorkflowTest.java)
 
 ## 静态演示
 
-打开 [demo/index.html](demo/index.html) 的本地副本，选择行程、时间和收件人，生成草稿。试着取消后换个时间，再生成并确认。页面使用预设路线、示意地图和模拟天气，所有交互都在浏览器内完成，无需登录，不调用模型或发送邮件。
+点击 [在线演示](https://onglov.github.io/TripMail-Assistant/)，或打开 [demo/index.html](demo/index.html) 的本地副本，选择行程、时间和收件人，生成草稿。试着取消后换个时间，再生成并确认。页面使用预设路线、示意地图和模拟天气，所有交互都在浏览器内完成，无需登录，不调用模型或发送邮件。
 
 ![从行程选择到确认邮件的交互演示](docs/images/demo.png)
 
